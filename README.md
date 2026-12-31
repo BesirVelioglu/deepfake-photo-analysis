@@ -11,9 +11,9 @@ Proje, aşağıdaki Python bağımlılıklarına ihtiyaç duymaktadır:
 | 🔧 Bileşen           | 🏷️ Sürüm |
 | -------------------- | -------- |
 | **CUDA Sürümü**      | 12.0     |
-| **Python Sürümü**    | 3.8+     |
+| **Python Sürümü**    | 3.11+     |
 | **MediaPipe Sürümü** | 0.10.0   |
-| **Pillow Sürümü**    | 10.0.0   |
+| **Pillow Sürümü**    | 13.0.0+   |
 | **Pandas Sürümü**    | 1.3.0    |
 | **OpenCV Sürümü**    | 4.5.0    |
 

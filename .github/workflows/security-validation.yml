@@ -1,0 +1,18 @@
+name: Security dependency validation
+on:
+  push:
+    branches: ['security/pillow-13']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -f docker/Dockerfile -t security-validation .
+      - name: Check installed packages and Pillow
+        run: docker run --rm --entrypoint sh security-validation -c 'python -m pip check && python -c "from PIL import Image; import PIL; assert int(PIL.__version__.split(chr(46))[0]) >= 13; Image.new(chr(76), (8,8)).resize((4,4)); print(PIL.__version__)"'

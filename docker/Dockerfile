@@ -1,7 +1,7 @@
 # ==========================
-# CPU için Hafif Python 3.8 + Ubuntu 22.04
+# CPU için Hafif Python 3.11 + Debian Bookworm
 # ==========================
-FROM python:3.8-slim
+FROM python:3.11-slim-bookworm
 
 # Çalışma dizinini belirle
 WORKDIR /app
@@ -10,7 +10,7 @@ WORKDIR /app
 # Gerekli Sistem Kütüphaneleri
 # ==========================
 RUN apt-get update && apt-get install -y \
-    libgl1-mesa-glx libglib2.0-0 libsm6 libxext6 libxrender-dev \
+    libgl1 libglib2.0-0 libsm6 libxext6 libxrender-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # ==========================
